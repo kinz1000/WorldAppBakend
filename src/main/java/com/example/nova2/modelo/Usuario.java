@@ -2,6 +2,7 @@ package com.example.nova2.modelo;
 
 
 
+import java.util.ArrayList;
 import java.util.List;
 
 import com.google.cloud.firestore.annotation.DocumentId;
@@ -10,27 +11,82 @@ import com.google.cloud.firestore.annotation.DocumentId;
 
 public class Usuario {
 
-    @DocumentId
+
     private String id;
     private String nombre;
     private String nick;
     private String correo;
     private String password;
-    private List<Publicacion> publicacion;  //esto dejarlo asi
+    private String descripcionUsuario;
+    private List<Publicacion> publicacion; 
+    private List<Comentarios> comentarios; //esto dejarlo asi
+    private Float Calificacion; 
+    private List<String> favoritos;
+    private String foto;
+    
+    
+    public String getFoto() {
+		return foto;
+	}
+
+	public String getDescripcionUsuario() {
+		return descripcionUsuario;
+	}
+
+	public void setDescripcionUsuario(String descripcionUsuario) {
+		this.descripcionUsuario = descripcionUsuario;
+	}
+
+	public void setFoto(String foto) {
+		this.foto = foto;
+	}
+
+	// Nueva lista de IDs de publicaciones favoritas
     // Constructor vacío necesario para Firebase
     public Usuario() {
     }
 
     // Constructor con parámetros
-    public Usuario(String nombre, String nick, String correo, String password, List<Publicacion> p) {
+    public Usuario(String nombre, String nick, String correo, String password, List<Publicacion> p, List<Comentarios> comentarios) {
         this.nombre = nombre;
         this.nick = nick;
         this.correo = correo;
         this.password = password;
-        this.setPublicacion(p);  // Asignación de la lista de imágenes
+        this.setPublicacion(p);
+        this.descripcionUsuario = "";
+        this.setComentarios(comentarios);
+        this.Calificacion=(float) 0;
+        this.favoritos = new ArrayList<>(); 
+        this.foto="";        // Asignación de la lista de imágenes
     }
 
-    // Métodos getter y setter
+    public List<Comentarios> getComentarios() {
+		return comentarios;
+	}
+
+	
+    public List<String> getFavoritos() {
+        return favoritos;
+    }
+
+    public void setFavoritos(List<String> favoritos) {
+        this.favoritos = favoritos;
+    }
+
+
+	public Float getCalificacion() {
+		return Calificacion;
+	}
+
+	public void setCalificacion(Float calificacion) {
+		Calificacion = calificacion;
+	}
+
+	public void setComentarios(List<Comentarios> comentarios) {
+		this.comentarios = comentarios;
+	}
+
+	// Métodos getter y setter
     public String getId() {
         return id;
     }
@@ -77,6 +133,14 @@ public class Usuario {
 
 	public void setPublicacion(List<Publicacion> publicacion) {
 		this.publicacion = publicacion;
+	}
+
+	public String getDescripcion() {
+		return descripcionUsuario;
+	}
+
+	public void setDescripcion(String descripcion) {
+		this.descripcionUsuario = descripcion;
 	}
 
   
